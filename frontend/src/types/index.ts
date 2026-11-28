@@ -97,8 +97,6 @@ export interface Settings {
   presetPackAddr: string;
   redisUrl: string;
   allowUsePreset: boolean;
-  businessMode: boolean;
-  businessId: string;
   allowChangeCmd: boolean;
   enableApiKey: boolean | "ONLY_ADMIN";
   registerCode: string;
@@ -277,8 +275,6 @@ export interface PanelStatus {
   isInstall: boolean;
   language: string;
   settings: {
-    businessMode: boolean;
-    businessId: string;
     // Only returned for logged-in users
     canFileManager?: boolean;
     allowUsePreset?: boolean;

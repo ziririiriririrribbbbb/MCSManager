@@ -7,8 +7,6 @@ import compress from "koa-compress";
 import session from "koa-session";
 import koaStatic from "koa-static";
 import { removeTrail } from "mcsmanager-common";
-import open from "open";
-import os from "os";
 import path from "path";
 import { v4 } from "uuid";
 import RedisStorage from "./app/common/storage/redis_storage";
@@ -29,11 +27,7 @@ import {
   getUnsafeIntegrationTestModeKey,
   parseUnsafeIntegrationTestModeArg
 } from "./app/utils/integration_test_mode";
-import { checkBusinessMode, getVersion, initVersionManager } from "./app/version";
-
-function hasParams(name: string) {
-  return process.argv.includes(name);
-}
+import { getVersion, initVersionManager } from "./app/version";
 
 function setupHttp(
   koaApp: Koa,
@@ -72,9 +66,6 @@ function setupHttp(
   logger.info($t("TXT_CODE_app.exitTip", { port }));
   logger.info("==================================");
 
-  if (os.platform() == "win32" && hasParams("--open")) {
-    open(ssl ? `https://localhost:${port}/` : `http://localhost:${port}/`);
-  }
 
   return httpServer;
 }
@@ -138,8 +129,6 @@ _  /  / / / /___  ____/ /_  /  / / / /_/ /_  / / / /_/ /_  /_/ //  __/  /
 
   // Detect whether the configuration file is from an older version and update it if so.
   versionAdapter.detectConfig();
-
-  checkBusinessMode();
 
   // Initialize services
   await SystemUser.initialize();

@@ -19,7 +19,9 @@ export interface ModrinthVersion {
 
 class ModManagerService {
   private readonly baseUrl = "https://api.modrinth.com/v2";
-  private readonly curseforgeUrl = "https://api.curse.tools";
+  // CurseForge support was disabled in this fork: it relied on the unofficial third-party
+  // proxy api.curse.tools. The methods below return empty results without any network call.
+  private readonly curseforgeUrl = "";
   private readonly MAX_CACHE_SIZE = 1000;
   private cache = new Map<string, any>();
   private mcVersionsCache: string[] = [];
@@ -514,6 +516,7 @@ class ModManagerService {
     limit = 20,
     filters?: { version?: string; type?: string; loader?: string; environment?: string }
   ) {
+    if (!this.curseforgeUrl) return { hits: [], total_hits: 0 };
     try {
       const classIdMap: Record<string, number> = {
         mod: 6,
@@ -653,6 +656,7 @@ class ModManagerService {
   }
 
   public async getCurseForgeVersions(projectId: string) {
+    if (!this.curseforgeUrl) return null;
     try {
       // Fetch mod info to get the name for cleaning version names
       let projectName = "";

@@ -37,7 +37,7 @@ export interface FailureResult {
 // Failure counters older than this are ignored.
 export const LOGIN_FAILED_WINDOW_MS = 10 * 60 * 1000;
 // More than this many failures inside the window triggers a ban.
-export const LOGIN_FAILED_MAX = 10;
+export const LOGIN_FAILED_MAX = 5;
 // How long a banned IP stays blocked.
 export const IP_BAN_DURATION_MS = 10 * 60 * 1000;
 

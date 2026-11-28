@@ -3,7 +3,6 @@
 import SystemConfig, { DataPlaneMode } from "./entity/setting";
 import StorageSystem from "./common/system_storage";
 import { i18next } from "./i18n";
-import { v4 } from "uuid";
 let systemConfig: SystemConfig | null = null;
 
 // System persistence configuration table
@@ -16,13 +15,11 @@ export function initSystemConfig() {
     // persisted in the config.
     systemConfig = new SystemConfig();
     systemConfig.dataPlane = DataPlaneMode.Proxy;
+    // Secure fresh-install default: only reachable through a local reverse proxy.
+    systemConfig.httpIp = "127.0.0.1";
     StorageSystem.store("SystemConfig", "config", systemConfig);
   }
   if (systemConfig.language) i18next.changeLanguage(systemConfig.language);
-  if (!systemConfig.panelId) {
-    systemConfig.panelId = v4();
-    saveSystemConfig(systemConfig);
-  }
 }
 
 export function saveSystemConfig(_systemConfig: SystemConfig) {

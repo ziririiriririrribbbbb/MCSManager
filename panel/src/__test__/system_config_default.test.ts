@@ -1,10 +1,6 @@
 import fs from "fs-extra";
 import path from "path";
-import {
-  DEFAULT_UPDATE_SOURCE_URL,
-  LEGACY_DEFAULT_UPDATE_SOURCE_URL,
-  StorageSubsystem
-} from "mcsmanager-common";
+import { StorageSubsystem } from "mcsmanager-common";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import StorageSystem from "../app/common/system_storage";
 import SystemConfig, { DataPlaneMode } from "../app/entity/setting";
@@ -79,61 +75,18 @@ describe("SystemConfig.dataPlane �?install-aware default", () => {
   });
 });
 
-describe("SystemConfig.updateSourceUrl �?GitHub Release default", () => {
-  it("class-level default points at the official GitHub Release manifest", () => {
+describe("SystemConfig secure defaults", () => {
+  it("API keys are admin-only by default and the market URL is empty (no outbound call)", () => {
     const cfg = new SystemConfig();
-    expect(cfg.updateSourceUrl).toBe(DEFAULT_UPDATE_SOURCE_URL);
-    expect(cfg.updateSourceUrl).toBe(
-      "https://github.com/MCSManager/MCSManager/releases/latest/download/mcsmanager_update_manifest.json"
-    );
+    expect(cfg.enableApiKey).toBe("ONLY_ADMIN");
+    expect(cfg.presetPackAddr).toBe("");
+    expect(cfg.crossDomain).toBe(false);
   });
 
-  it("upgrade: a persisted config with no updateSourceUrl key falls back to the new default", () => {
-    writeConfig({ httpPort: 23333 });
-    const loaded = StorageSystem.load(CATEGORY, SystemConfig, "config");
-    expect(loaded, "config must load").toBeTruthy();
-    expect(loaded.updateSourceUrl).toBe(DEFAULT_UPDATE_SOURCE_URL);
-  });
-
-  it("upgrade: an explicit custom update source is preserved", () => {
-    writeConfig({ httpPort: 23333, updateSourceUrl: "https://mirror.example.com/manifest.json" });
-    const loaded = StorageSystem.load(CATEGORY, SystemConfig, "config");
-    expect(loaded, "config must load").toBeTruthy();
-    expect(loaded.updateSourceUrl).toBe("https://mirror.example.com/manifest.json");
-  });
-});
-
-describe("SystemConfig.updateSourceUrlFallback �?legacy backup default", () => {
-  it("class-level default points at the legacy mcsmanager.com manifest", () => {
-    const cfg = new SystemConfig();
-    expect(cfg.updateSourceUrlFallback).toBe(LEGACY_DEFAULT_UPDATE_SOURCE_URL);
-    expect(cfg.updateSourceUrlFallback).toBe("https://mcsmanager.com/upgrade/manifest.json");
-  });
-
-  it("upgrade: a persisted config with no updateSourceUrlFallback key keeps the default", () => {
-    writeConfig({ httpPort: 23333, updateSourceUrl: "https://mirror.example.com/manifest.json" });
-    const loaded = StorageSystem.load(CATEGORY, SystemConfig, "config");
-    expect(loaded, "config must load").toBeTruthy();
-    expect(loaded.updateSourceUrlFallback).toBe(LEGACY_DEFAULT_UPDATE_SOURCE_URL);
-  });
-
-  it("upgrade: an explicit custom backup source is preserved", () => {
-    writeConfig({
-      httpPort: 23333,
-      updateSourceUrl: "https://mirror.example.com/manifest.json",
-      updateSourceUrlFallback: "https://backup.example.com/manifest.json"
-    });
-    const loaded = StorageSystem.load(CATEGORY, SystemConfig, "config");
-    expect(loaded, "config must load").toBeTruthy();
-    expect(loaded.updateSourceUrlFallback).toBe("https://backup.example.com/manifest.json");
-    expect(loaded.updateSourceUrl).toBe("https://mirror.example.com/manifest.json");
-  });
-
-  it("upgrade: both source fields explicitly empty are preserved (feature disabled)", () => {
-    writeConfig({ httpPort: 23333, updateSourceUrl: "", updateSourceUrlFallback: "" });
-    const loaded = StorageSystem.load(CATEGORY, SystemConfig, "config");
-    expect(loaded, "config must load").toBeTruthy();
-    expect(loaded.updateSourceUrl).toBe("");
-    expect(loaded.updateSourceUrlFallback).toBe("");
+  it("has no update-source or business-mode fields", () => {
+    const cfg = new SystemConfig() as any;
+    expect(cfg.updateSourceUrl).toBeUndefined();
+    expect(cfg.businessMode).toBeUndefined();
+    expect(cfg.panelId).toBeUndefined();
   });
 });

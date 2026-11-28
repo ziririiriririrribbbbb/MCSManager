@@ -102,8 +102,5 @@ export default class InstanceConfig implements IGlobalInstanceConfig {
     type: 1
   };
 
-  public extraServiceConfig = {
-    openFrpTunnelId: "",
-    openFrpToken: ""
-  };
+  public extraServiceConfig = {};
 }

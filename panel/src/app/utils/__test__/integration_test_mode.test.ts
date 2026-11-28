@@ -6,6 +6,7 @@ import {
 } from "../integration_test_mode";
 
 beforeEach(() => {
+  process.env.MCSM_ALLOW_UNSAFE_TEST_MODE = "1";
   // Module state is global; start every test from a clean, disabled mode.
   parseUnsafeIntegrationTestModeArg([]);
 });
@@ -64,5 +65,14 @@ describe("isUnsafeIntegrationTestRequest", () => {
   it("is true only for an exact key match", () => {
     parseUnsafeIntegrationTestModeArg(["--Unsafe-Integration-Test-Mode=abc"]);
     expect(isUnsafeIntegrationTestRequest("abc")).toBe(true);
+  });
+});
+
+describe("two-factor opt-in", () => {
+  it("ignores the CLI flag unless MCSM_ALLOW_UNSAFE_TEST_MODE=1", () => {
+    delete process.env.MCSM_ALLOW_UNSAFE_TEST_MODE;
+    parseUnsafeIntegrationTestModeArg(["--unsafe-integration-test-mode=s3cret"]);
+    expect(getUnsafeIntegrationTestModeKey()).toBeNull();
+    expect(isUnsafeIntegrationTestRequest("s3cret")).toBe(false);
   });
 });

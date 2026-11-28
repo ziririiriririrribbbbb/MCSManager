@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import CardPanel from "@/components/CardPanel.vue";
-import { openInstanceReinstallDialog, openRenewalDialog } from "@/components/fc";
+import { openInstanceReinstallDialog } from "@/components/fc";
 import IconBtn from "@/components/IconBtn.vue";
 import TerminalCore from "@/components/TerminalCore.vue";
 import TerminalTopTags from "@/components/TerminalTopTags.vue";
@@ -30,7 +30,6 @@ import {
   InteractionOutlined,
   LaptopOutlined,
   LoadingOutlined,
-  MoneyCollectOutlined,
   PauseCircleOutlined,
   PlayCircleOutlined,
   RedoOutlined
@@ -229,20 +228,6 @@ const instanceOperations = computed(() =>
         isStopped.value &&
         (state.settings.allowUsePreset || isAdmin.value) &&
         !isGlobalTerminal.value
-    },
-    {
-      title: t("TXT_CODE_f77093c8"),
-      icon: MoneyCollectOutlined,
-      noConfirm: true,
-      click: async () => {
-        await openRenewalDialog(
-          instanceInfo.value?.instanceUuid ?? "",
-          daemonId ?? "",
-          instanceInfo.value?.config.category ?? 0
-        );
-      },
-      props: {},
-      condition: () => !!instanceInfo.value?.config?.category
     }
   ])
 );

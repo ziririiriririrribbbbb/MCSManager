@@ -27,7 +27,6 @@ import logger from "../../service/log";
 import InstanceCommand from "../commands/base/command";
 import { commandStringToArray } from "../commands/base/command_parser";
 import FunctionDispatcher, { IPresetCommand } from "../commands/dispatcher";
-import { OpenFrp } from "../commands/task/openfrp";
 import { globalConfiguration } from "../config";
 import InstanceConfig from "./Instance_config";
 import { IInstanceProcess } from "./interface";
@@ -102,7 +101,6 @@ export default class Instance extends EventEmitter {
   public autoRestartCount: number = 0;
   public startTimestamp: number = 0;
   public asynchronousTask?: IExecutable | null;
-  public openFrp?: OpenFrp;
 
   public readonly lifeCycleTaskManager = new LifeCycleTaskManager(this);
   public readonly presetCommandManager = new PresetCommandManager(this);
@@ -197,27 +195,6 @@ export default class Instance extends EventEmitter {
     if (cfg.tag instanceof Array) {
       cfg.tag = cfg.tag.map((tag: any) => String(tag).trim());
       this.config.tag = cfg.tag;
-    }
-
-    if (cfg?.extraServiceConfig) {
-      configureEntityParams(
-        this.config.extraServiceConfig,
-        cfg.extraServiceConfig,
-        "isOpenFrp",
-        Boolean
-      );
-      configureEntityParams(
-        this.config.extraServiceConfig,
-        cfg.extraServiceConfig,
-        "openFrpToken",
-        String
-      );
-      configureEntityParams(
-        this.config.extraServiceConfig,
-        cfg.extraServiceConfig,
-        "openFrpTunnelId",
-        String
-      );
     }
 
     configureEntityParams(this.config, cfg, "nickname", String);

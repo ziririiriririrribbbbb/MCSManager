@@ -1,7 +1,6 @@
 import fs from "fs-extra";
 import path from "path";
 import { v4 } from "uuid";
-import { DEFAULT_UPDATE_SOURCE_URL, LEGACY_DEFAULT_UPDATE_SOURCE_URL } from "mcsmanager-common";
 import StorageSubsystem from "../common/system_storage";
 import logger from "../service/log";
 
@@ -15,7 +14,8 @@ function builderPassword() {
 // @Entity
 class Config {
   public version = 2;
-  public ip = "";
+  // Loopback by default; set to 0.0.0.0 (or a private IP) only for a multi-node setup.
+  public ip = "127.0.0.1";
   public port = 24444;
   public prefix = "";
   public key = builderPassword();
@@ -54,14 +54,6 @@ class Config {
   sslPemPath = "";
   sslKeyPath = "";
 
-  // ---- Update source (manifest URL for manual self-update) ----
-  // Primary source: full URL to a manifest describing available updates, e.g.
-  // the official GitHub Release manifest (DEFAULT_UPDATE_SOURCE_URL).
-  public updateSourceUrl = DEFAULT_UPDATE_SOURCE_URL;
-  // Backup source (LEGACY_DEFAULT_UPDATE_SOURCE_URL by default): tried when the
-  // primary source cannot be fetched or parsed. Feature disabled only when
-  // BOTH source fields are empty.
-  public updateSourceUrlFallback = LEGACY_DEFAULT_UPDATE_SOURCE_URL;
 }
 
 // daemon configuration class

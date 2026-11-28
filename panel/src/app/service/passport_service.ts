@@ -248,9 +248,9 @@ export function getUuidByApiKey(unsafeApiKey: string) {
 }
 
 export function isApiRequest(ctx: Koa.ParameterizedContext) {
-  return ctx.query.apikey || ctx.request?.header["x-request-api-key"] ? true : false;
+  return ctx.request?.header["x-request-api-key"] ? true : false;
 }
 
 export function getApiKey(ctx: Koa.ParameterizedContext) {
-  return String(ctx.query.apikey || ctx.request?.header["x-request-api-key"] || "");
+  return String(ctx.request?.header["x-request-api-key"] || "");
 }

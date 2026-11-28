@@ -2,7 +2,13 @@ import Koa from "koa";
 import { GlobalVariable } from "mcsmanager-common";
 import { ROLE } from "../entity/user";
 import { $t } from "../i18n";
-import { getUuidByApiKey, ILLEGAL_ACCESS_KEY, isAjax, logout } from "../service/passport_service";
+import {
+  checkBanIp,
+  getUuidByApiKey,
+  ILLEGAL_ACCESS_KEY,
+  isAjax,
+  logout
+} from "../service/passport_service";
 import userSystem from "../service/user_service";
 import { systemConfig } from "../setting";
 import { isUnsafeIntegrationTestRequest } from "../utils/integration_test_mode";
@@ -87,7 +93,8 @@ export default (parameter: IPermissionCfg) => {
     }
 
     // If it is an API request, perform API-level permission judgment
-    const key = ctx.request?.header["x-request-api-key"] || ctx.query.apikey;
+    // Header only: keys in the query string leak into access logs and proxy logs.
+    const key = ctx.request?.header["x-request-api-key"];
     if (key) {
       const enableApiKey = systemConfig?.enableApiKey || false;
       if (!enableApiKey) return disabledApiKey(ctx);
@@ -95,10 +102,13 @@ export default (parameter: IPermissionCfg) => {
       // Validate apiKey: only A-Z, a-z, 0-9 are allowed
       const apiKey = String(key);
       if (!checkSafeName(apiKey)) {
+        // Malformed keys count as failed attempts (shared per-IP ban with password login)
+        if (!checkBanIp(ctx)) return tooFast(ctx);
         return apiError(ctx);
       }
 
       const user = getUuidByApiKey(apiKey);
+      if (!user && !checkBanIp(ctx)) return tooFast(ctx);
       if (user && enableApiKey === "ONLY_ADMIN" && user.permission < ROLE.ADMIN)
         return disabledApiKey(ctx);
       if (user && user.permission >= Number(parameter.level)) {

@@ -71,6 +71,9 @@ mkdir -p "${INSTALL_DIR}/web" "${INSTALL_DIR}/daemon" /etc/mcsmanager
 log "Building from ${SRC_DIR} (npm ci, exact lockfiles)"
 cd "${SRC_DIR}"
 export BUNDLE=1
+# Root workspace deps (e.g. async-mutex used by panel). --ignore-scripts: the root "install"
+# script would otherwise re-run npm install in every package.
+npm ci --ignore-scripts --no-audit --no-fund
 (cd common && npm ci --no-audit --no-fund && npm run build)
 for d in daemon panel frontend; do (cd "$d" && npm ci --no-audit --no-fund); done
 (cd daemon && npm run build)

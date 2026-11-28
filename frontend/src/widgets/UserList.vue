@@ -277,8 +277,8 @@ const addUserRules: Record<string, Rule[]> = {
   ...baseRules,
   passWord: [
     {
-      min: 9,
-      max: 36,
+      min: 12,
+      max: 128,
       validator: async (_rule: Rule, value: string) => {
         if (!PASSWORD_REGEX.test(value)) throw new Error(t("TXT_CODE_6032f5a3"));
       },
@@ -293,8 +293,8 @@ const editUserRules: Record<string, Rule[]> = {
       required: false
     },
     {
-      min: 9,
-      max: 36,
+      min: 12,
+      max: 128,
       validator: async (_rule: Rule, value: string) => {
         if (value && !PASSWORD_REGEX.test(value)) throw new Error(t("TXT_CODE_6032f5a3"));
       },

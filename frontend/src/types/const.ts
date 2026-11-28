@@ -208,10 +208,7 @@ export const defaultInstanceInfo: IGlobalInstanceConfig = {
     port: undefined,
     type: 1
   },
-  extraServiceConfig: {
-    openFrpTunnelId: "",
-    openFrpToken: ""
-  }
+  extraServiceConfig: {}
 };
 
 export const defaultQuickStartPackages: QuickStartPackages = {

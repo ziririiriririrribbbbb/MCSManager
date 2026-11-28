@@ -21,7 +21,6 @@ import remoteService from "../service/remote_service";
 import userSystem from "../service/user_service";
 import { saveSystemConfig, systemConfig } from "../setting";
 import { checkFileName } from "../utils/safe";
-import { checkBusinessMode } from "../version";
 
 const router = new Router({ prefix: "/overview" });
 
@@ -68,18 +67,8 @@ router.put("/setting", permission({ level: ROLE.ADMIN }), async (ctx) => {
     if (config.canFileManager != null) systemConfig.canFileManager = Boolean(config.canFileManager);
     if (config.allowUsePreset != null) systemConfig.allowUsePreset = Boolean(config.allowUsePreset);
 
-    if (config.businessMode != null) systemConfig.businessMode = Boolean(config.businessMode);
-    if (config.businessId != null) systemConfig.businessId = String(config.businessId);
     if (config.allowChangeCmd != null) systemConfig.allowChangeCmd = Boolean(config.allowChangeCmd);
-    if (config.registerCode != null) systemConfig.registerCode = String(config.registerCode);
-    if (config.panelId != null) systemConfig.panelId = String(config.panelId);
     if (config.enableApiKey != null) systemConfig.enableApiKey = config.enableApiKey;
-
-    // Update source (panel self-update manifest URLs)
-    if (config.updateSourceUrl != null)
-      systemConfig.updateSourceUrl = String(config.updateSourceUrl);
-    if (config.updateSourceUrlFallback != null)
-      systemConfig.updateSourceUrlFallback = String(config.updateSourceUrlFallback);
 
     if (config.operationLogEnabled != null)
       systemConfig.operationLogEnabled = config.operationLogEnabled;
@@ -316,7 +305,6 @@ router.put("/setting", permission({ level: ROLE.ADMIN }), async (ctx) => {
     }
 
     saveSystemConfig(systemConfig);
-    checkBusinessMode();
     operationLogger.runRetention();
     ctx.body = "OK";
     return;
@@ -392,15 +380,5 @@ router.post("/upload_assets", permission({ level: ROLE.ADMIN }), async (ctx) => 
     }
   }
 });
-
-router.post(
-  "/refresh_business_mode",
-  speedLimit(5),
-  permission({ level: ROLE.ADMIN }),
-  async (ctx) => {
-    await checkBusinessMode();
-    ctx.body = "OK";
-  }
-);
 
 export default router;

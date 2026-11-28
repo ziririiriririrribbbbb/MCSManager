@@ -84,6 +84,7 @@ node production/app.js --Unsafe-Integration-Test-Mode=<key>
 - The parameter **name** is matched case-insensitively (`--unsafe-integration-test-mode=<key>` works too); the `<key>` value is case-sensitive.
 - While enabled, any request carrying an `x-request-api-key` header equal to `<key>` skips **all** permission checks in `panel/src/app/middleware/permission.ts` (API-key validation, token and session checks) and is forwarded straight to the route handler.
 - Only the header is recognized; the `?apikey=` query parameter does not trigger the bypass.
+- Fork hardening: the flag is ignored unless the process also has `MCSM_ALLOW_UNSAFE_TEST_MODE=1` in its environment (only the integration runner sets it).
 - The mode is disabled unless the flag is explicitly passed; it is not stored in any configuration file.
 
 > **Security warning:** anyone who knows the key gets full admin access. Use a long random key and never enable this on a production instance.

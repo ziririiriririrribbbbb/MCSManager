@@ -87,7 +87,7 @@ class UserSubsystem {
   }
 
   validatePassword(password = "") {
-    if (password.length < 9 || password.length > 36) return false;
+    if (password.length < 12 || password.length > 128) return false;
     const reg = /(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])/;
     return reg.test(password);
   }

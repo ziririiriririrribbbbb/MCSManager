@@ -7,7 +7,7 @@ import fs from "node:fs";
 export function spawnApp(opts: { app: string; args?: string[]; cwd: string; logFile: string }): ChildProcess {
   const proc = spawn(process.execPath, [opts.app, ...(opts.args || [])], {
     cwd: opts.cwd,
-    env: { ...process.env },
+    env: { ...process.env, MCSM_ALLOW_UNSAFE_TEST_MODE: "1" },
     stdio: ["ignore", "pipe", "pipe"],
     detached: true
   });

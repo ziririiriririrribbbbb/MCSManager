@@ -94,14 +94,14 @@ describe("security: API-key lifecycle matrix (session-equivalent credential)", (
     });
   });
 
-  it("?apikey= query channel works; admin routes stay gated for normal-user keys", async () => {
+  it("?apikey= query channel is rejected (header only); admin routes stay gated for normal-user keys", async () => {
     // build the query-channel call manually (apikey in query, not header)
     const res = await axios.get(`${world.panelUrl}/api/instance`, {
       params: { daemonId: di(), uuid: world.instance.uuid, apikey: u1Key },
       validateStatus: () => true,
       timeout: 30000
     });
-    expect(res.status, `?apikey= channel: ${JSON.stringify(res.data).slice(0, 160)}`).toBe(200);
+    expect(res.status, `?apikey= channel must be rejected: ${JSON.stringify(res.data).slice(0, 160)}`).toBe(403);
 
     // The same key on an ADMIN-level route must fail (permission 1 < 10).
     const admRes = await rawApiKeyGet("/api/auth/overview", u1Key);

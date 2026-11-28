@@ -14,9 +14,7 @@ function loadSteamCmdPath() {
 
 const SYS_INFO = `${os.platform()}_${os.arch()}${os.platform() === "win32" ? ".exe" : ""}`;
 const ptyName = `pty_${SYS_INFO}`;
-const frpcName = `frpc_${SYS_INFO}`;
 const PTY_PATH = path.normalize(path.join(process.cwd(), "lib", ptyName));
-const FRPC_PATH = path.normalize(path.join(process.cwd(), "lib", frpcName));
 const FILENAME_BLACKLIST = ["\\", "/", ".", "'", '"', "?", "*", "<", ">"];
 const LOCAL_PRESET_LANG_PATH = path.normalize(path.join(process.cwd(), "language"));
 const IGNORE = "[IGNORE_LOG]";
@@ -34,7 +32,6 @@ const SEVEN_ZIP_PATH = path.normalize(path.join(process.cwd(), "lib", SEVEN_ZIP_
 
 export {
   FILENAME_BLACKLIST,
-  FRPC_PATH,
   GOLANG_ZIP_PATH,
   IGNORE,
   LOCAL_PRESET_LANG_PATH,

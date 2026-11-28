@@ -1,0 +1,32 @@
+[Unit]
+Description=MCSManager panel (minefield fork)
+After=network-online.target mcsm-daemon.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=mcsm
+Group=mcsm
+WorkingDirectory=/opt/mcsmanager/web
+ExecStart=/opt/mcsmanager/node/bin/node --enable-source-maps /opt/mcsmanager/web/app.js
+Restart=on-failure
+RestartSec=5
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/mcsmanager/web
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictRealtime=true
+LockPersonality=true
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+AmbientCapabilities=
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

@@ -1,3 +1,5 @@
+> **mcsmanager-minefield** — hardened fork for agent-driven servers: see [README-minefield.md](README-minefield.md) and [SECURITY.md](SECURITY.md).
+
 <div align="center">
   <a href="https://mcsmanager.com/" target="_blank">
     <img src="./frontend/src/assets/logo.png" alt="MCSManagerLogo.png" width="510px" />    

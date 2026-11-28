@@ -451,12 +451,6 @@ router.put(
         ptyWindowRow: toNumber(config.terminalOption?.ptyWindowRow)
       };
 
-      // extra service
-      const extraServiceConfig = {
-        openFrpTunnelId: toText(config.extraServiceConfig?.openFrpTunnelId),
-        openFrpToken: toText(config.extraServiceConfig?.openFrpToken)
-      };
-
       const crlf = !isEmpty(config.crlf) ? toNumber(config?.crlf) : null;
       const oe = !isEmpty(config.oe) ? toText(config?.oe) : null;
       const ie = !isEmpty(config.ie) ? toText(config?.ie) : null;
@@ -472,7 +466,6 @@ router.put(
         pingConfig: !isEmpty(config.pingConfig) ? pingConfig : null,
         eventTask: !isEmpty(config.eventTask) ? eventTask : null,
         terminalOption: !isEmpty(config.terminalOption) ? terminalOption : null,
-        extraServiceConfig: !isEmpty(config.extraServiceConfig) ? extraServiceConfig : null,
         crlf,
         oe,
         ie,

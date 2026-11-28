@@ -1,7 +1,7 @@
 import Router from "@koa/router";
 import Koa from "koa";
 import { toBoolean } from "mcsmanager-common";
-import { v4 } from "uuid";
+import crypto from "crypto";
 import { ROLE } from "../entity/user";
 import { $t } from "../i18n";
 import permission from "../middleware/permission";
@@ -92,7 +92,8 @@ router.put("/api", permission({ level: ROLE.USER }), async (ctx: Koa.Parameteriz
         if (enableApiKey === "ONLY_ADMIN" && user.permission < ROLE.ADMIN)
           throw new Error($t("TXT_CODE_db253979"));
 
-        newKey = v4().replace(/-/gim, "");
+        // 256-bit random key; calling this again rotates (invalidates) the previous key
+        newKey = crypto.randomBytes(32).toString("hex");
         await userSystem.edit(userUuid, {
           apiKey: newKey
         });

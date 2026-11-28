@@ -324,6 +324,10 @@ router.get("/quick_install_list", permission({ level: ROLE.USER }), async (ctx) 
   }
 
   const ADDR = systemConfig?.presetPackAddr;
+  if (!ADDR) {
+    ctx.body = [];
+    return;
+  }
 
   try {
     if (ADDR?.startsWith(SAVE_DIR_PATH)) {
@@ -373,26 +377,5 @@ router.get("/quick_install_list", permission({ level: ROLE.USER }), async (ctx) 
   }
 });
 
-// [Top-level Permission]
-// forward request
-router.all(
-  "/forward",
-  permission({ level: ROLE.ADMIN }),
-  validator({ query: { target: String } }),
-  async (ctx) => {
-    const ADDR = String(ctx.query.target);
-    try {
-      const response = await axios.request({
-        method: ctx.request.method,
-        url: ADDR,
-        data: ctx.request.body
-      });
-      if (response.status !== 200) throw new Error("Response code != 200");
-      ctx.body = response.data;
-    } catch (err) {
-      ctx.body = [];
-    }
-  }
-);
 
 export default router;

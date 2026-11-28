@@ -199,7 +199,7 @@ const toOverview = () => {
             :rules="[
               {
                 required: true,
-                pattern: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{9,36}$/,
+                pattern: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{12,128}$/,
                 message: t('TXT_CODE_ad533c70')
               }
             ]"

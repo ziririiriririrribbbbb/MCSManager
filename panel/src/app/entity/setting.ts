@@ -1,5 +1,3 @@
-import { DEFAULT_UPDATE_SOURCE_URL, LEGACY_DEFAULT_UPDATE_SOURCE_URL } from "mcsmanager-common";
-
 // Data-plane mode values. String-valued so the persisted JSON and HTTP API
 // payload stay `"direct"` / `"proxy"` (backward compatible with existing
 // `panel/data/SystemConfig/config.json` files and API clients).
@@ -12,6 +10,7 @@ export enum DataPlaneMode {
 export default class SystemConfig {
   // HTTP service port, IP and path prefix
   httpPort: number = 23333;
+  // Bind address. Fresh installs bind to loopback (see initSystemConfig); put a reverse proxy in front.
   httpIp: string = "";
   prefix: string = "";
 
@@ -75,8 +74,8 @@ export default class SystemConfig {
   // Panel display language
   language = "en_us";
 
-  // Quick installation address
-  presetPackAddr = "https://script.mcsmanager.com/market.json";
+  // Quick installation (market) manifest URL. Empty = disabled (no outbound request).
+  presetPackAddr = "";
 
   // Redis address (Experimental Features)
   redisUrl = "";
@@ -87,7 +86,7 @@ export default class SystemConfig {
   // This option determines whether the entire panel can use an API key.
   // If set to fail, even if the user has already generated an API key,
   // they will no longer be able to use it.
-  enableApiKey: boolean | "ONLY_ADMIN" = false;
+  enableApiKey: boolean | "ONLY_ADMIN" = "ONLY_ADMIN";
 
   // Operation audit log settings
   // Whether to record user operations (audit log)
@@ -104,16 +103,6 @@ export default class SystemConfig {
   operationLogRecordFile = true;
   operationLogRecordUser = true;
   operationLogRecordSystem = true;
-
-  // -----
-  // After it is enabled, you can connect to the redeem.mcsmanager.com platform
-  // to sell instances based on redeem
-  // (this feature may not be available in some countries)
-  businessMode = false;
-  businessId = "";
-  panelId = "";
-  registerCode = "";
-  // -----
 
   // SSO / OpenID Connect / OAuth 2.0
   ssoEnabled = false;
@@ -146,13 +135,4 @@ export default class SystemConfig {
   sslPemPath = "";
   // SSL private key file path (.key)
   sslKeyPath = "";
-
-  // ---- Update source (manifest URL for manual self-update) ----
-  // Primary source: full URL to a manifest describing available updates, e.g.
-  // the official GitHub Release manifest (DEFAULT_UPDATE_SOURCE_URL).
-  updateSourceUrl = DEFAULT_UPDATE_SOURCE_URL;
-  // Backup source (LEGACY_DEFAULT_UPDATE_SOURCE_URL by default): tried when the
-  // primary source cannot be fetched or parsed. Feature disabled only when
-  // BOTH source fields are empty.
-  updateSourceUrlFallback = LEGACY_DEFAULT_UPDATE_SOURCE_URL;
 }

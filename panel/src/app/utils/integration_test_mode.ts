@@ -31,6 +31,9 @@ let unsafeIntegrationTestModeKey: string | null = null;
  */
 export function parseUnsafeIntegrationTestModeArg(argv: readonly string[] = process.argv): void {
   unsafeIntegrationTestModeKey = null;
+  // Two-factor opt-in (hardening): the CLI flag alone is NOT enough. The process must also be
+  // started with MCSM_ALLOW_UNSAFE_TEST_MODE=1, which only the integration-test runner sets.
+  if (process.env.MCSM_ALLOW_UNSAFE_TEST_MODE !== "1") return;
   for (const arg of argv) {
     if (typeof arg !== "string") continue;
     const separator = arg.indexOf("=");

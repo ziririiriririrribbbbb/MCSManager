@@ -1,0 +1,33 @@
+[Unit]
+Description=MCSManager daemon (minefield fork)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=mcsm
+Group=mcsm
+WorkingDirectory=/opt/mcsmanager/daemon
+ExecStart=/opt/mcsmanager/node/bin/node --enable-source-maps /opt/mcsmanager/daemon/app.js
+Restart=on-failure
+RestartSec=5
+# Game servers run as children of this unit, as the unprivileged `mcsm` user.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/mcsmanager/daemon
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+SystemCallArchitectures=native
+CapabilityBoundingSet=
+AmbientCapabilities=
+UMask=0027
+# Minecraft needs to listen on its game port; allow IPv4/IPv6/unix sockets only.
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

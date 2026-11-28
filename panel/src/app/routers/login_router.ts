@@ -89,16 +89,12 @@ router.all(
       isInstall = false;
     }
 
-    const settings: Partial<SystemConfig> = {
-      businessMode: systemConfig?.businessMode || false,
-      businessId: systemConfig?.businessId || ""
-    };
+    const settings: Partial<SystemConfig> = {};
     const user = getUserFromCtx(ctx);
     if (user && user.permission >= ROLE.USER) {
       settings.canFileManager = systemConfig?.canFileManager || false;
       settings.allowUsePreset = systemConfig?.allowUsePreset || false;
       settings.allowChangeCmd = systemConfig?.allowChangeCmd || false;
-      settings.panelId = systemConfig?.panelId || "";
       settings.ssoEnabled = systemConfig?.ssoEnabled || false;
     }
 
@@ -137,24 +133,6 @@ router.all(
       return (ctx.body = true);
     }
     throw new Error($t("TXT_CODE_router.user.installed"));
-  }
-);
-
-router.all(
-  "/proxy",
-  validator({ query: { target: String } }),
-  permission({ level: ROLE.ADMIN }),
-  async (ctx) => {
-    try {
-      const response = await axios.request({
-        method: (ctx.query.method as string) || ctx.method,
-        url: String(ctx.query.target)
-      });
-      if (response.status !== 200) throw new Error("Response code != 200");
-      ctx.body = response.data;
-    } catch (err) {
-      ctx.body = err;
-    }
   }
 );
 
